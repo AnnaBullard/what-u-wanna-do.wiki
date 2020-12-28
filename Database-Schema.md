@@ -48,6 +48,7 @@ The schema for PostgresQL using Sequelize ORM
 |title|string(255)|not null|
 |description|text||
 |max|integer|min 1, not null|
+|duration|integer|min 1|
 |currentPrice|number(10,2)|not null|
 |locationId|integer|FK "Locations" table, not null|
 |createdAt|date||
