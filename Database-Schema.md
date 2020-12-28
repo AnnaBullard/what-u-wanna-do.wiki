@@ -1,0 +1,113 @@
+The schema for PostgresQL using Sequelize ORM
+
+# `Users`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|username|string(50)|4-50 chars, unique, not null|
+|email|string(256)|3-256 chars, unique, not null|
+|hashedPassword|binary|60 chars, bcrypt, not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize hasMany `Experiences` association
+- Sequelize hasMany `Bookings` association
+- Sequelize belongsToMany `Users` association through `Dialogs` as `FirstUser` and as `SecondUser`
+
+# `States`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|name|string(14)|not null|
+|abb|string(2)|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize hasMany `Locations` association
+
+# `Locations`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|address1|string(500)|not null|
+|address2|string(255)||
+|city|string(255)|not null|
+|stateId|integer| FK "States" table, not null|
+|zip|string(10)|not null|
+|lat|float(10,6)|not null|
+|lng|float(10,6)|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsTo `States` association
+- Sequelize hasMany `Experiences` association
+
+# `Experiences`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|title|string(255)|not null|
+|description|text||
+|min|integer|min 1, not null|
+|max|integer|min 1, not null|
+|price|number(10,2)|not null|
+|locationId|integer|FK "Locations" table, not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsTo `Users` association
+- Sequelize belongsTo `Locations` association
+- Sequelize hasMany `Bookings` association
+
+# `Statuses`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|label|string(9)|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize hasMany `Bookings` association
+
+# `Bookings`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|experienceId|integer|FK "Experiences" table|
+|date|date|not null|
+|time|time|not null|
+|userId|integer|FK "Users" table|
+|statusId|integer|FK "Statuses table, not null|
+|rate|integer|min = 1, max = 5|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsTo `Users` association
+- Sequelize belongsTo `Experiences` association
+- Sequelize belongsTo `Statuses` association
+- Sequelize hasMany `Reviews` association
+
+# `Reviews`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|bookingId|integer|FK "Bookings" table, not null|
+|message|text|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsTo `Bookings` association
+
+# `Dialogs`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|firstUserId|integer|FK "Users" table, not null|
+|secondUserId|integer|FK "Users" table, not null|
+|createdAt|date||
+|updatedAt|date||
+
+# `Messages`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|dialogId|integer|FK "Dialogs" table, not null|
+|message|string(255)|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsTo `Dialogs` association
+
+
