@@ -1,5 +1,7 @@
 The schema for PostgresQL using Sequelize ORM
 
+<img src="https://github.com/AnnaBullard/what-u-wanna-do/blob/master/wiki/DatabaseSchema.png" alt="Database Schema" height="500"/>
+
 # `Users`
 |column name|data type|details|
 |-----------|---------|-------|
