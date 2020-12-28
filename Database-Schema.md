@@ -91,6 +91,7 @@ The schema for PostgresQL using Sequelize ORM
 |id|serial|PK|
 |bookingId|integer|FK "Bookings" table, not null|
 |message|text|not null|
+|userId|integer|FK "Users" table|
 |createdAt|date||
 |updatedAt|date||
 - Sequelize belongsTo `Bookings` association
