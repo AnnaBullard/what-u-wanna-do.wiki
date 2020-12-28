@@ -2,7 +2,7 @@ The schema for PostgresQL using Sequelize ORM
 
 <img src="https://github.com/AnnaBullard/what-u-wanna-do/blob/master/wiki/DatabaseSchema.png" alt="Database Schema" height="500"/>
 
-# `Users`
+## `Users`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -13,9 +13,9 @@ The schema for PostgresQL using Sequelize ORM
 |updatedAt|date||
 - Sequelize hasMany `Experiences` association
 - Sequelize hasMany `Bookings` association
-- Sequelize belongsToMany `Users` association through `Dialogs` as `FirstUser` and as `SecondUser`
+- **Bonus:** Sequelize belongsToMany `Users` association through `Dialogs` as `FirstUser` and as `SecondUser`
 
-# `States`
+## `States`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -25,7 +25,7 @@ The schema for PostgresQL using Sequelize ORM
 |updatedAt|date||
 - Sequelize hasMany `Locations` association
 
-# `Locations`
+## `Locations`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -41,7 +41,7 @@ The schema for PostgresQL using Sequelize ORM
 - Sequelize belongsTo `States` association
 - Sequelize hasMany `Experiences` association
 
-# `Experiences`
+## `Experiences`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -56,8 +56,9 @@ The schema for PostgresQL using Sequelize ORM
 - Sequelize belongsTo `Users` association
 - Sequelize belongsTo `Locations` association
 - Sequelize hasMany `Bookings` association
+- **Bonus:** Sequelize belongsToMany `Tags` through `ExperiencesTags` association
 
-# `Statuses`
+## `Statuses`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -66,7 +67,7 @@ The schema for PostgresQL using Sequelize ORM
 |updatedAt|date||
 - Sequelize hasMany `Bookings` association
 
-# `Bookings`
+## `Bookings`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -83,7 +84,7 @@ The schema for PostgresQL using Sequelize ORM
 - Sequelize belongsTo `Statuses` association
 - Sequelize hasMany `Reviews` association
 
-# `Reviews`
+## `Reviews`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -93,7 +94,8 @@ The schema for PostgresQL using Sequelize ORM
 |updatedAt|date||
 - Sequelize belongsTo `Bookings` association
 
-# `Dialogs`
+# [Bonus 6](https://github.com/AnnaBullard/what-u-wanna-do/wiki/MVP-Feature-List#6-bonus-dialogs):
+## `Dialogs`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -102,7 +104,7 @@ The schema for PostgresQL using Sequelize ORM
 |createdAt|date||
 |updatedAt|date||
 
-# `Messages`
+## `Messages`
 |column name|data type|details|
 |-----------|---------|-------|
 |id|serial|PK|
@@ -112,4 +114,21 @@ The schema for PostgresQL using Sequelize ORM
 |updatedAt|date||
 - Sequelize belongsTo `Dialogs` association
 
+# [Bonus 8](https://github.com/AnnaBullard/what-u-wanna-do/wiki/MVP-Feature-List#8-bonus-tags):
+## `Tags`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|label|string(30)|not null|
+|createdAt|date||
+|updatedAt|date||
+- Sequelize belongsToMany `Experiences` through `ExperiencesTags` association
 
+## `ExperiencesTags`
+|column name|data type|details|
+|-----------|---------|-------|
+|id|serial|PK|
+|experienceId|integer|FK "Experiences" table|
+|tagId|integer|FK "Tags" table|
+|createdAt|date||
+|updatedAt|date||
