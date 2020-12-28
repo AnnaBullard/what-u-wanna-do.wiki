@@ -47,9 +47,8 @@ The schema for PostgresQL using Sequelize ORM
 |id|serial|PK|
 |title|string(255)|not null|
 |description|text||
-|min|integer|min 1, not null|
 |max|integer|min 1, not null|
-|price|number(10,2)|not null|
+|currentPrice|number(10,2)|not null|
 |locationId|integer|FK "Locations" table, not null|
 |createdAt|date||
 |updatedAt|date||
@@ -74,6 +73,7 @@ The schema for PostgresQL using Sequelize ORM
 |experienceId|integer|FK "Experiences" table|
 |date|date|not null|
 |time|time|not null|
+|currentPrice|number(10,2)||
 |userId|integer|FK "Users" table|
 |statusId|integer|FK "Statuses table, not null|
 |rate|integer|min = 1, max = 5|
